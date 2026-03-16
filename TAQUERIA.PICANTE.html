@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAQUERIA PICANTE</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+h1{
+text-align:center;
+padding:20px;
+}
+
+.container{
+display:flex;
+width:90%;
+height:80vh;
+margin:auto;
+background:rgb(0, 0, 0);
+border-radius:10px;
+overflow:hidden;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+.imagen{
+width:50%;
+}
+
+.imagen img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.formulario{
+width:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+form{
+border:1px solid black;
+padding:25px;
+border-radius:5px;
+background-color:rgb(2, 46, 12);
+width:70%;
+}
+
+label{
+font-weight:bold;
+color:rgb(255, 255, 255);
+}
+
+input, select{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px;
+width:100%;
+cursor:pointer;
+}
+
+.mensaje{
+text-align:center;
+font-weight:bold;
+margin-top:10px;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌮TAQUERIA PICANTE: CARNES Y QUESOS AL CARBÓN🌮</h1>
+
+<div class="container">
+
+<div class="imagen">
+
+<img src="close-up-delicious-tacos 322_Mesa de trabajo 222_Mesa de trabajo 1.jpg">
+
+</div>
+
+<div class="formulario">
+
+<form id="miformulario">
+
+<label>Tacos de:</label>
+
+<select id="tacos">
+<option value="Pastor">PASTOR</option>
+<option value="Sirloin">SIRLOIN</option>
+<option value="Arrachera">ARRACHERA</option>
+</select>
+
+<label>Cantidad:</label>
+<input type="number" id="cantidad" required>
+
+<label>Nombre:</label>
+<input type="text" id="nombre" required>
+
+<label>Dirección:</label>
+<input type="text" id="direccion" required>
+
+<label>Colonia:</label>
+<input type="text" id="colonia" required>
+
+<label>Teléfono:</label>
+<input type="text" id="telefono" required>
+
+<button type="submit">Enviar pedido</button>
+
+<p class="mensaje" id="mensaje"></p>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const url = "https://script.google.com/macros/s/AKfycbw5bqT_6XW-7MM-tHI4IuBqT2-c3zR37-Ibqp1z75LL1I42-w8TUmMXMVo9y51CniGYeQ/exec";
+
+document.getElementById("miformulario")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const datos = {
+
+tacos: document.getElementById("tacos").value,
+cantidad: document.getElementById("cantidad").value,
+nombre: document.getElementById("nombre").value,
+direccion: document.getElementById("direccion").value,
+colonia: document.getElementById("colonia").value,
+telefono: document.getElementById("telefono").value
+
+};
+
+fetch(url,{
+method:"POST",
+body:JSON.stringify(datos)
+})
+
+.then(res => res.json())
+.then(data =>{
+
+document.getElementById("mensaje").innerHTML =
+"Pedido enviado correctamente 🌮✔️";
+
+document.getElementById("miformulario").reset();
+
+})
+
+.catch(error =>{
+
+document.getElementById("mensaje").innerHTML =
+"Error al enviar ❌";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
